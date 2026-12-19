@@ -156,6 +156,11 @@ if (USE_ALTERNATE_DATA_SOURCE) {
   DATA_BASE[SERVERS.CN] =
     "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/master/cn";
 }
+// Serve these servers from the copy committed under /data (see scripts/sync_data.sh
+// and .github/workflows/sync-data.yml). Others still fall back to the remote above.
+const LOCAL_DATA_LANGS = ["en_US"]; // must match LANGS in the workflow
+const LOCAL_DATA_DIR = { en_US: "en", ja_JP: "jp", ko_KR: "kr", zh_CN: "cn" };
+for (const s of LOCAL_DATA_LANGS) DATA_BASE[s] = `/data/${LOCAL_DATA_DIR[s]}`;
 const serverString = localStorage.getItem("server") || "en_US";
 const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
 if (scrollbarWidth > 0) {
