@@ -10,15 +10,14 @@ UPSTREAM="https://github.com/ArknightsAssets/ArknightsGamedata.git"
 BRANCH="master"
 LANGS="${LANGS:-en}"
 DEST="data"
-# Every gamedata/excel table the site's JS fetches (grep "gamedata/excel" js/*.js).
+# The gamedata/excel tables the story reader fetches (story.js + get_char_table in util.js).
 EXCEL_FILES="character_table char_patch_table uniequip_table story_table \
-story_review_table story_review_meta_table roguelike_topic_table zone_table \
-skill_table gacha_table stage_table crisis_table activity_table"
+story_review_table story_review_meta_table roguelike_topic_table"
 
 cd "$(git rev-parse --show-toplevel)"
 sha="$(git ls-remote "$UPSTREAM" "refs/heads/$BRANCH" | cut -f1)"
 [ -n "$sha" ] || { echo "could not resolve upstream HEAD" >&2; exit 1; }
-stamp="$sha $LANGS"
+stamp="$sha $LANGS $(echo $EXCEL_FILES)"
 if [ -z "${FORCE:-}" ] && [ -f "$DEST/.upstream" ] && [ "$(cat "$DEST/.upstream")" = "$stamp" ]; then
   echo "already at upstream $sha for [$LANGS]"; exit 0
 fi
