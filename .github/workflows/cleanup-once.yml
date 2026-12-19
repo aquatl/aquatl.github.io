@@ -1,0 +1,25 @@
+# ONE-OFF: removes the pages/assets the story reader doesn't use.
+# Run it once from Actions -> cleanup-once -> Run workflow, then delete this file.
+name: cleanup-once
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Remove unused site sections
+        run: |
+          git rm -r -q --ignore-unmatch cc history poll randomizer recruit roguelike shoplist tierlist tiles json
+          git ls-files | wc -l
+      - name: Commit and push
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet && { echo "nothing to remove"; exit 0; }
+          git commit -m "cleanup: keep only the story reader"
+          git push
